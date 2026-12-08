@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../img/favicon-32x32.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
   
@@ -3163,7 +3163,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Все отзывы магазина
+        Отзывы по всем товарам
       
     </span>
   </a>
@@ -3174,17 +3174,6 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Отзывы о магазине
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
-    <span class="md-ellipsis">
-      
         Создать отзыв о товаре
       
     </span>
@@ -3193,7 +3182,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         Комментарии к статье
@@ -4063,7 +4052,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Все отзывы магазина
+        Отзывы по всем товарам
       
     </span>
   </a>
@@ -4074,17 +4063,6 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Отзывы о магазине
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
-    <span class="md-ellipsis">
-      
         Создать отзыв о товаре
       
     </span>
@@ -4093,7 +4071,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         Комментарии к статье
@@ -4177,7 +4155,7 @@
 </div>
 </div>
 <p>В полном объекте есть ещё <code>published_at</code>, <code>spam</code>, <code>manager_name</code> и <code>first_image</code> товара.</p>
-<h2 id="_3">Все отзывы магазина</h2>
+<h2 id="_3">Отзывы по всем товарам</h2>
 <p><code>GET /front_api/accounts/reviews.json</code></p>
 <table class="api-params">
 <thead>
@@ -4193,68 +4171,7 @@
 </table>
 
 <p>Ответ — массив того же вида, что и отзывы товара.</p>
-<h2 id="_4">Отзывы о магазине</h2>
-<p><code>GET /front_api/accounts/shop_reviews.json</code> принимает <code>page</code>, <code>per_page</code>, <code>rating</code>, <code>created_asc</code>.</p>
-<div class="api-example">
-<div class="api-example__bar"><span class="api-verb api-verb--get">GET</span><code>/front_api/accounts/shop_reviews.json?per_page=2</code></div>
-<table>
-<thead>
-<tr>
-<th>Параметр</th>
-<th>Описание</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>page</code> <span class="api-opt">необязательный</span><br>число</td>
-<td>Номер страницы.</td>
-</tr>
-<tr>
-<td><code>per_page</code> <span class="api-opt">необязательный</span><br>число</td>
-<td>Сколько отзывов вернуть.</td>
-</tr>
-<tr>
-<td><code>rating</code> <span class="api-opt">необязательный</span><br>число</td>
-<td>Оценка.</td>
-</tr>
-<tr>
-<td><code>created_asc</code> <span class="api-opt">необязательный</span><br>строка</td>
-<td>Порядок по дате.</td>
-</tr>
-</tbody>
-</table>
-<div class="api-example__grid">
-<div class="api-example__pane api-example__pane--request">
-<div class="api-lang" data-lang="JavaScript">
-<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="s2">"/front_api/accounts/shop_reviews.json?per_page=2"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">credentials</span><span class="o">:</span><span class="w"> </span><span class="s2">"same-origin"</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Accept</span><span class="o">:</span><span class="w"> </span><span class="s2">"application/json"</span><span class="w"> </span><span class="p">}</span>
-<span class="p">});</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">reviews</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">response</span><span class="p">.</span><span class="nx">json</span><span class="p">();</span>
-</code></pre></div>
-</div>
-</div>
-<div class="api-example__pane">
-<p><span class="api-pane-label">Ответ · 200</span></p>
-<div class="highlight"><pre><span></span><code><span class="p">[</span>
-<span class="w">  </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"author"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Иван"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"content"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Удобный магазин."</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"email"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ivan@example.com"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"rating"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"published"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"manager_reply"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"replied_at"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-09-26T18:04:18.000+03:00"</span>
-<span class="w">  </span><span class="p">}</span>
-<span class="p">]</span>
-</code></pre></div>
-</div>
-</div>
-</div>
-<p>Создание: <code>POST /shop_reviews.json</code> с полями <code>shop_review[author]</code>, <code>shop_review[email]</code>, <code>shop_review[content]</code>, <code>shop_review[rating]</code>. Успех выглядит как <code>{ "status": "ok", "message": "Отзыв успешно добавлен" }</code>. Ошибки полей приходят объектом <code>errors</code>.</p>
-<h2 id="_5">Создать отзыв о товаре</h2>
+<h2 id="_4">Создать отзыв о товаре</h2>
 <p>Адрес — <code>POST /product/:permalink/reviews.json</code>. Обязательны автор, email и текст. Если в магазине включена капча, без её решения отзыв не сохраняется. Ответ на запрос без решения капчи:</p>
 <div class="api-example">
 <div class="api-example__bar"><span class="api-verb api-verb--post">POST</span><code>/product/apple-iphone-16-128-gb/reviews.json</code></div>
@@ -4333,7 +4250,7 @@
 </div>
 </div>
 <p>Какое поле капчи передавать, зависит от типа капчи магазина. Для reCAPTCHA это <code>g-recaptcha-response</code>. На карточке товара эта капча невидимая: вместе с токеном передают <code>recaptcha_type=invisible</code>. Для Yandex SmartCaptcha это <code>yandex-smart-token</code>, поле <code>recaptcha_type</code> не нужно. Если нет ни того, ни другого поля, сервер ждёт картинку в <code>review[captcha_solution]</code>. Запрос без решения капчи отзыв не сохраняет и возвращает <code>captcha_solution</code>, как в примере выше.</p>
-<h2 id="_6">Комментарии к статье</h2>
+<h2 id="_5">Комментарии к статье</h2>
 <p><code>GET /front_api/articles/:article_id/comments.json</code> принимает числовой id статьи.</p>
 <div class="api-example">
 <div class="api-example__bar"><span class="api-verb api-verb--get">GET</span><code>/front_api/articles/1/comments.json</code></div>
